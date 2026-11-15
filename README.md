@@ -10,18 +10,18 @@ SCOPE (Smart Crop Procurement Management System) is a web-based platform designe
 * Improve communication between farmers and procurement staff through SMS notifications.
 
 ## Technologies Used
-Python
-Streamlit
-HTML
-MySQL
-MySQL Connector for Python
+* Python
+* Streamlit
+* HTML
+* MySQL
+* MySQL Connector for Python
 
 ## Prerequisites
-Python 3.x
-MySQL Server
-Streamlit
-MySQL Connector for Python
-Code Editor (Visual Studio Code / PyCharm)
+* Python 3.x
+* MySQL Server
+* Streamlit
+* MySQL Connector for Python
+* Code Editor (Visual Studio Code / PyCharm)
 
 ## How to Run the Project
 1. Clone or download the project repository.
