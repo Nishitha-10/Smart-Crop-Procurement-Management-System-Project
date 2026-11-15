@@ -1,0 +1,66 @@
+
+CREATE DATABASE scope_sih;
+
+USE scope_sih;
+
+CREATE TABLE farmers (
+    farmer_id VARCHAR(30) NOT NULL PRIMARY KEY,
+    full_name VARCHAR(120) NOT NULL,
+    phone VARCHAR(15) NOT NULL,
+    district VARCHAR(15) NOT NULL,
+    preferred_language VARCHAR(20) NOT NULL DEFAULT 'English',
+    created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_farmer_phone (phone)
+);
+
+CREATE TABLE centres (
+    centre_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    district VARCHAR(80) NOT NULL UNIQUE,
+    centre_name VARCHAR(150) NOT NULL,
+    capacity_kg INT NOT NULL DEFAULT 3000,
+    active TINYINT(1) NOT NULL DEFAULT 1
+);
+
+CREATE TABLE bookings (
+    booking_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    token VARCHAR(40) NOT NULL UNIQUE,
+    farmer_id VARCHAR(30) NOT NULL,
+    centre_id INT NOT NULL,
+    crop ENUM('Paddy','Wheat','Maize','Cotton') NOT NULL,
+    expected_qty_kg INT NOT NULL,
+    actual_qty_kg INT DEFAULT NULL,
+    slot_start DATETIME NOT NULL,
+    slot_end DATETIME NOT NULL,
+    queue_position INT NOT NULL,
+    eta_minutes INT NOT NULL,
+    status ENUM('Scheduled','In Queue','In Process','Completed','Cancelled') DEFAULT 'Scheduled',
+    quality_grade VARCHAR(40) DEFAULT NULL,
+    remarks VARCHAR(255) DEFAULT NULL,
+    payment_amount DECIMAL(12,2) DEFAULT NULL,
+    payment_status ENUM('Pending','Paid') DEFAULT 'Pending',
+    created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    KEY idx_booking_farmer (farmer_id),
+    KEY idx_booking_centre (centre_id),
+    KEY idx_booking_status (status)
+);
+
+CREATE TABLE notifications (
+    notification_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    farmer_id VARCHAR(30) NOT NULL,
+    token VARCHAR(40) DEFAULT NULL,
+    message TEXT NOT NULL,
+    language VARCHAR(20) NOT NULL DEFAULT 'English',
+    channel ENUM('SMS','DEMO') DEFAULT 'DEMO',
+    sent_at DATETIME DEFAULT NULL,
+    created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_notification_farmer (farmer_id)
+);
+
+CREATE TABLE staff (
+    staff_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(60) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    active TINYINT(1) DEFAULT 1
+);
+
