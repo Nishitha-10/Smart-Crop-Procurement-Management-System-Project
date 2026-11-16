@@ -1,4 +1,4 @@
-# Smart Crop Procurement Management System 
+# Scope - Smart Crop Procurement Management System 
 ## Project Overview
 SCOPE (Smart Crop Procurement Management System) is a web-based platform designed to streamline the crop procurement process and improve accessibility for farmers. The system enables farmers to register, select crops, generate procurement tokens, track queue positions, monitor estimated waiting times (ETA), and receive updates regarding procurement and payment status.
 
